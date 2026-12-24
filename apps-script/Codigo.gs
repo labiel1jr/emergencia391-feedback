@@ -90,6 +90,7 @@ function montarRespostas(aba) {
   ]);
 }
 
+/** Nas fórmulas, ponto e vírgula entre os argumentos: funciona em qualquer idioma da conta; vírgula dá #ERROR! em português. */
 function montarResumo(r, aba) {
   const col = function (id) { return ABA + "!" + letra(coluna(id)) + "2:" + letra(coluna(id)); };
   r.setHiddenGridlines(true);
@@ -100,10 +101,10 @@ function montarResumo(r, aba) {
   const nps = col("nps");
   const kpis = [
     ["Respostas", "=COUNTA(" + col("enviado_em") + ")"],
-    ["Nota média (0–10)", "=IFERROR(ROUND(AVERAGE(" + nps + "),1),\"–\")"],
-    ["NPS (−100 a 100)", "=IFERROR(ROUND((COUNTIF(" + nps + ",\">=9\")-COUNTIF(" + nps + ",\"<=6\"))/COUNT(" + nps + ")*100),\"–\")"],
-    ["Acharam erro", "=COUNTIF(" + col("bug") + ",\"Sim\")"],
-    ["Jogariam a próxima", "=COUNTIF(" + col("proxima") + ",\"Sim\")"],
+    ["Nota média (0–10)", "=IFERROR(ROUND(AVERAGE(" + nps + ");1);\"–\")"],
+    ["NPS (−100 a 100)", "=IFERROR(ROUND((COUNTIF(" + nps + ";\">=9\")-COUNTIF(" + nps + ";\"<=6\"))/COUNT(" + nps + ")*100);\"–\")"],
+    ["Acharam erro", "=COUNTIF(" + col("bug") + ";\"Sim\")"],
+    ["Jogariam a próxima", "=COUNTIF(" + col("proxima") + ";\"Sim\")"],
   ];
   kpis.forEach(function (k, i) {
     r.getRange(4, 1 + i * 3).setValue(k[0]).setFontColor("#7a6548").setFontWeight("bold");
@@ -115,8 +116,8 @@ function montarResumo(r, aba) {
   const escalas = [["entendeu", "Entendeu o 1º dia"], ["chamadas", "Chamadas"], ["investigar", "Investigar"], ["abrigo", "Abrigo"], ["noite", "Noite"], ["arte", "Arte"]];
   escalas.forEach(function (e, i) {
     r.getRange(8 + i, 1).setValue(e[1]);
-    r.getRange(8 + i, 2).setFormula("=IFERROR(ROUND(AVERAGE(" + col(e[0]) + "),1),\"–\")").setFontWeight("bold");
-    r.getRange(8 + i, 4).setFormula("=IFERROR(REPT(\"★\",ROUND(AVERAGE(" + col(e[0]) + ")))&REPT(\"☆\",5-ROUND(AVERAGE(" + col(e[0]) + "))),\"\")").setFontColor(COR.ouro);
+    r.getRange(8 + i, 2).setFormula("=IFERROR(ROUND(AVERAGE(" + col(e[0]) + ");1);\"–\")").setFontWeight("bold");
+    r.getRange(8 + i, 4).setFormula("=IFERROR(REPT(\"★\";ROUND(AVERAGE(" + col(e[0]) + ")))&REPT(\"☆\";5-ROUND(AVERAGE(" + col(e[0]) + ")));\"\")").setFontColor(COR.ouro);
   });
 
   // Grade do resumo: colunas de rótulo (A, D, G, J, M), de número (B, E, H, K, N) e espaços estreitos entre elas
@@ -127,8 +128,8 @@ function montarResumo(r, aba) {
     const c0 = 1 + (i % 5) * 3, l0 = 17 + Math.floor(i / 5) * 12;
     const L = letra(coluna(b[0]));
     r.getRange(l0, c0).setValue(b[1]).setFontWeight("bold").setFontSize(12).setFontColor(COR.madeira);
-    r.getRange(l0 + 1, c0).setFormula("=IFERROR(QUERY(" + ABA + "!" + L + "2:" + L + ",\"select " + L + ", count(" + L + ") where " + L +
-      " is not null group by " + L + " order by count(" + L + ") desc label count(" + L + ") ''\",0),\"–\")");
+    r.getRange(l0 + 1, c0).setFormula("=IFERROR(QUERY(" + ABA + "!" + L + "2:" + L + ";\"select " + L + ", count(" + L + ") where " + L +
+      " is not null group by " + L + " order by count(" + L + ") desc label count(" + L + ") ''\";0);\"–\")");
   });
   for (var c = 1; c <= 15; c++) r.setColumnWidth(c, c % 3 === 0 ? 24 : (c % 3 === 1 ? 170 : 60));
   r.setColumnWidth(1, 220);
