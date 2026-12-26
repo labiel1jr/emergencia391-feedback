@@ -158,9 +158,9 @@ const EMAIL = "";
 const SECOES = [
   { titulo: "Ficha do operador", sub: "Para entender de onde vem cada resposta.", selo: "ficha", perguntas: [
     { id: "nome", tipo: "texto", texto: "Seu nome ou apelido", ajuda: "Opcional. Só para eu saber a quem agradecer." },
-    { id: "plataforma", tipo: "escolha", texto: "Onde você jogou?", obrig: true, opcoes: ["Navegador (itch.io)", "PC (Windows)", "Os dois"] },
+    { id: "plataforma", tipo: "escolha", texto: "Onde você jogou?", obrig: true, opcoes: ["Navegador (itch.io)", "PC (Windows)", "Android", "Mais de um"] },
     { id: "tempo", tipo: "escolha", texto: "Quanto tempo jogou, somando tudo?", opcoes: ["Menos de 15 min", "15 a 30 min", "30 min a 1 h", "Mais de 1 h"] },
-    { id: "dia", tipo: "escolha", texto: "Até que dia você chegou?", obrig: true, opcoes: ["Não terminei o primeiro dia", "Dias 2 e 3", "Dias 4 a 7", "Dia 8 ou mais"] },
+    { id: "dia", tipo: "escolha", texto: "Até que dia você chegou?", obrig: true, opcoes: ["Não terminei o primeiro dia", "Dias 2 e 3", "Dias 4 a 7", "Dia 8 ou mais", "Fiquei depois do dia 10"] },
     { id: "perfil", tipo: "escolha", texto: "Que tipo de jogo você costuma jogar?", opcoes: ["Decisões e papelada", "Gestão e abrigo", "Os dois", "Quase não jogo"] },
   ]},
   { titulo: "Primeiro plantão", sub: "Os primeiros minutos.", selo: "relogio", perguntas: [
@@ -171,17 +171,20 @@ const SECOES = [
   { titulo: "O telefone", sub: "1 = não gostei · 5 = gostei muito", selo: "telefone", perguntas: [
     { id: "chamadas", tipo: "escala", texto: "Atender as chamadas e decidir o que fazer" },
     { id: "investigar", tipo: "escala", texto: "Investigar quem mente (mapa, rastreio, perguntas)" },
+    { id: "desculpa", tipo: "escolha", texto: "Alguém deu uma desculpa quando você apontou a mentira?", opcoes: ["Sim, e eu desmenti", "Sim, e eu acreditei", "Sim, e não entendi o que fazer", "Não vi"] },
     { id: "chamada_marcante", tipo: "longo", texto: "Alguma chamada ficou na sua cabeça? Por quê?" },
     { id: "leitura", tipo: "escolha", texto: "A quantidade de texto foi…", opcoes: ["Pouca", "Na medida", "Demais"] },
   ]},
   { titulo: "O abrigo", sub: "O que acontece depois do expediente.", selo: "caneca", perguntas: [
     { id: "abrigo", tipo: "escala", texto: "Cuidar do abrigo e das pessoas", ends: ["Chato", "Divertido"], extra: "Não cheguei lá" },
     { id: "noite", tipo: "escala", texto: "Os acontecimentos da noite (brigas, batidas na porta, cano estourado…)", extra: "Não vi nenhum" },
+    { id: "cerco", tipo: "escala", texto: "Defender as portas quando vêm pelos túneis", extra: "Não cheguei lá" },
     { id: "infiltrado", tipo: "escolha", texto: "Você procurou o infiltrado?", opcoes: ["Achei e prendi", "Prendi a pessoa errada", "Desconfiei, mas não agi", "Não sabia que havia um"] },
     { id: "dificuldade", tipo: "escolha", texto: "No geral, o jogo foi…", opcoes: ["Fácil demais", "Na medida", "Difícil demais", "Injusto (perdi sem entender)"] },
   ]},
-  { titulo: "Arte e tradução", sub: "1 = não gostei · 5 = gostei muito", selo: "caderno", perguntas: [
+  { titulo: "Arte, música e tradução", sub: "1 = não gostei · 5 = gostei muito", selo: "caderno", perguntas: [
     { id: "arte", tipo: "escala", texto: "A arte (mesa, abrigo, pessoas, mapa)" },
+    { id: "musica", tipo: "escala", texto: "A música e os sons", extra: "Joguei sem som" },
     { id: "arte_comentario", tipo: "texto", texto: "Alguma tela ficou estranha ou difícil de ler?" },
     { id: "traducao", tipo: "texto", texto: "Jogou em outro idioma? Alguma frase soou errada?", ajuda: "Diga o idioma e a frase, se lembrar." },
   ]},
