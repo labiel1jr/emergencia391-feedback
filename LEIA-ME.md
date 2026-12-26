@@ -7,6 +7,7 @@ As respostas vão para uma **planilha Google** (uma linha por pessoa). O WhatsAp
 - `assets/` — artes do jogo otimizadas (≈ 170 KB). Gerar de novo: `python tools/copiar_artes.py <pasta do repositório HelloEmergency391>`.
 - `i18n.js` — inglês e espanhol (o português é a chave e o que vai para a planilha).
 - `apps-script/Codigo.gs` — o código que grava na planilha.
+- `presskit.html` e `presskit/` — material para imprensa e criadores, em inglês. Imagens, GIFs e zip: `python tools/montar_presskit.py <pasta HelloEmergency391> <pasta de trabalho>` (o topo do script diz o que filmar).
 
 ## 1. A planilha (uma vez)
 
